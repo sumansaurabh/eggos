@@ -4,7 +4,7 @@
 
 ![CI](https://github.com/icexin/eggos/workflows/CI/badge.svg)
 
-[中文说明](README_CN.md)
+[中文说明](README_CN.md) | [हिंदी](README_HI.md)
 
 A Go unikernel running on x86 bare metal
 
