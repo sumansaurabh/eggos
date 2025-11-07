@@ -1,6 +1,6 @@
 <h1 align="center">
     <img src="./assets/files/eggos.png" />
-</h1
+</h1>
 
 ![CI](https://github.com/icexin/eggos/workflows/CI/badge.svg)
 
@@ -40,8 +40,9 @@ Go的runtime提供了一些基本的操作系统抽象，goroutine对应进程�
 - Go风格的VFS抽象，使用[afero](https://github.com/spf13/afero)
 - NES模拟器，使用[nes](https://github.com/fogleman/nes)
 - Javascript解释器，使用[otto](https://github.com/robertkrimen/otto)
-- GUI支持，使用[nucular](https://github.com/aarzilli/nucular)
+- 基于VBE的帧缓冲
 - 一些简单的应用，如(httpd, sshd)
+- GUI支持，使用[nucular](https://github.com/aarzilli/nucular)
 
 
 # 依赖
@@ -105,6 +106,11 @@ vscode用户通过安装`Native Debug` 扩展来支持GDB。
 
 ![vscode-gdb](https://i.imgur.com/KIg6l5A.png)
 
+# 在裸机上运行
+
+如果你想让eggos在裸机上运行，推荐使用grub作为bootloader。
+
+执行make命令后生成的multiboot.elf是一个符合multiboot规范的内核镜像，可以直接被grub识别并在裸机上启动。示例配置文件参考`boot/grub.cfg`
 
 # 文档
 
