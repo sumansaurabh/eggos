@@ -1,7 +1,13 @@
-# Command line usage
+# Documentation
 
-[command usage](./usage.md)
+## Getting Started
 
-# Design internal
+[Cross-Compiler Setup Guide](./cross-compiler-setup.md) - How to set up the toolchain for building eggos
 
-[design internal](./internal.md)
+## Command Line Usage
+
+[Command Usage](./usage.md) - Using the eggos command line interface
+
+## Design Internal
+
+[Design Internal](./internal.md) - Internal architecture and design details

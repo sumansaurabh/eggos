@@ -49,14 +49,14 @@ In general, writing kernel in Go is a very interesting experience. On the one ha
 # Dependencies
 
 - Go 1.16.x (higher versions may not work)
-- gcc
+- Cross-compiler toolchain (x86_64-elf-gcc or gcc with multilib support)
 - qemu
 - mage
 
 ## MacOS
 
 ``` bash
-$ go get github.com/magefile/mage
+$ go install github.com/magefile/mage@latest
 $ brew install x86_64-elf-binutils x86_64-elf-gcc x86_64-elf-gdb
 $ brew install qemu
 ```
@@ -64,9 +64,11 @@ $ brew install qemu
 ## Ubuntu
 
 ``` bash
-$ go get github.com/magefile/mage
-$ sudo apt-get install build-essential qemu
+$ go install github.com/magefile/mage@latest
+$ sudo apt-get install build-essential qemu-system-x86 gcc-multilib
 ```
+
+**Note:** Building `multiboot.elf` requires a cross-compiler that supports both 32-bit and 64-bit modes. For detailed setup instructions including building a proper x86_64-elf cross-compiler, see [docs/cross-compiler-setup.md](docs/cross-compiler-setup.md)
 
 # Quickstart
 
