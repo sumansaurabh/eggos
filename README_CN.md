@@ -47,9 +47,11 @@ Go的runtime提供了一些基本的操作系统抽象，goroutine对应进程�
 # 依赖
 
 - Go 1.16.x (高版本可能运行不了)
-- gcc
+- gcc (需要支持32位和64位编译)
 - qemu
 - mage
+
+**注意**: 构建multiboot引导加载程序需要支持32位 (`-m32`) 和64位 (`-m64`) 编译的GCC工具链。详细说明请参阅 [交叉编译器设置指南](docs/cross-compiler-setup.md)。
 
 ## MacOS
 
@@ -64,6 +66,7 @@ $ brew install qemu
 ``` bash
 $ go get github.com/magefile/mage
 $ sudo apt-get install build-essential qemu
+$ sudo apt-get install gcc-multilib g++-multilib  # 32位编译所需
 ```
 
 # 快速开始

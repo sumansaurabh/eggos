@@ -49,9 +49,11 @@ In general, writing kernel in Go is a very interesting experience. On the one ha
 # Dependencies
 
 - Go 1.16.x (higher versions may not work)
-- gcc
+- gcc (with 32-bit and 64-bit support)
 - qemu
 - mage
+
+**Note**: Building the multiboot bootloader requires a GCC toolchain that supports both 32-bit (`-m32`) and 64-bit (`-m64`) compilation. See the [Cross-Compiler Setup Guide](docs/cross-compiler-setup.md) for detailed instructions.
 
 ## MacOS
 
@@ -66,6 +68,7 @@ $ brew install qemu
 ``` bash
 $ go get github.com/magefile/mage
 $ sudo apt-get install build-essential qemu
+$ sudo apt-get install gcc-multilib g++-multilib  # Required for 32-bit compilation
 ```
 
 # Quickstart
