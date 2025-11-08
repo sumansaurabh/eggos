@@ -1,0 +1,1 @@
+Sandbox Environment: Your commands will get executed in a sandbox environment with Amazon linux 2023 with dnf package manager and node 22 runtime.If the project required python, Python 3 is available in the environment. Pip should be installed before proceeding with dependency installations
