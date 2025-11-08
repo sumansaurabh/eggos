@@ -1,6 +1,11 @@
 package kernel
 
-import "github.com/icexin/eggos/drivers/clock"
+import (
+	"os"
+
+	"github.com/icexin/eggos/drivers/clock"
+	"github.com/icexin/eggos/kernel/env"
+)
 
 // called when go runtime init done
 func Init() {
@@ -8,6 +13,7 @@ func Init() {
 	idleInit()
 	go runTrapThread()
 	go runSyscallThread()
+	env.SetArgs(append([]string{"eggos"}, env.KernelArgs()...))
 	bootstrapDone = true
 }
 

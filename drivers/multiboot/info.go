@@ -77,9 +77,31 @@ type Info struct {
 	ColorInfo         [6]byte
 }
 
+// CmdLine returns the command line string if available.
+func (i *Info) CmdLine() string {
+	if i.Flags&FlagInfoCmdline == 0 {
+		return ""
+	}
+	return readString(uintptr(i.Cmdline))
+}
+
 func (i *Info) MmapEntries() []MmapEntry {
 	n := i.MmapLength / uint32(unsafe.Sizeof(MmapEntry{}))
 	return (*[128]MmapEntry)(unsafe.Pointer(uintptr(i.MmapAddr)))[:n]
+}
+
+// readString reads a null-terminated string from the given physical address.
+func readString(addr uintptr) string {
+	var s []byte
+	for {
+		b := *(*byte)(unsafe.Pointer(addr))
+		if b == 0 {
+			break
+		}
+		s = append(s, b)
+		addr++
+	}
+	return string(s)
 }
 
 type MmapEntry struct {

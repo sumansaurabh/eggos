@@ -8,6 +8,13 @@ import (
 	"gvisor.dev/gvisor/pkg/abi/linux"
 )
 
+var KernelArgs []string
+
+// KernelArgs returns the parsed kernel arguments.
+func KernelArgs() []string {
+	return KernelArgs
+}
+
 //go:nosplit
 func envput(pbuf *[]byte, v uintptr) uintptr {
 	buf := *pbuf
@@ -62,6 +69,11 @@ func prepareArgs(sp uintptr) {
 	*envGoDebug = envdup(&buf, "GODEBUG=asyncpreemptoff=1\x00")
 }
 
+// SetArgs sets os.Args from the parsed kernel arguments.
+func SetArgs(args []string) {
+	os.Args = args
+}
+
 //go:nosplit
 func putKernelArgs(pbuf *[]byte) uintptr {
 	var cnt uintptr
@@ -70,21 +82,43 @@ func putKernelArgs(pbuf *[]byte) uintptr {
 	if flag&multiboot.FlagInfoCmdline == 0 {
 		return 0
 	}
-	var pos uintptr = uintptr(info.Cmdline)
-	if pos == 0 {
+	cmdline := info.CmdLine()
+	if cmdline == "" {
 		return cnt
 	}
 
-	var arg uintptr
-	for {
-		arg = strtok(&pos)
-		if arg == 0 {
-			break
-		}
-		envput(pbuf, arg)
+	// Split the command line string into arguments
+	args := splitCmdLine(cmdline)
+	for _, arg := range args {
+		kernelArgs = append(kernelArgs, arg)
 		cnt++
 	}
 	return cnt
+}
+
+// splitCmdLine splits a command line string into arguments.
+// It handles spaces as delimiters and supports quoted arguments (not implemented yet).
+//go:nosplit
+func splitCmdLine(cmdline string) []string {
+	var args []string
+	start := 0
+	inQuote := false
+
+	for i, r := range cmdline {
+		if r == ' ' && !inQuote {
+			if i > start {
+				args = append(args, cmdline[start:i])
+			}
+			start = i + 1
+		} else if r == '"' {
+			inQuote = !inQuote
+		}
+	}
+
+	if start < len(cmdline) {
+		args = append(args, cmdline[start:])
+	}
+	return args
 }
 
 //go:nosplit
@@ -124,3 +158,4 @@ func strtok(pos *uintptr) uintptr {
 func bytedef(addr uintptr) byte {
 	return *(*byte)(unsafe.Pointer(addr))
 }
+
