@@ -110,6 +110,12 @@ vscode用户通过安装`Native Debug` 扩展来支持GDB。
 
 [docs/README.md](docs/README.md)
 
+# 在裸机上运行
+
+如果你想在裸机上运行 eggos，建议使用 grub 作为引导加载程序。
+
+执行 make 命令后生成的 multiboot.elf 是一个符合 multiboot 规范的内核镜像，grub 可以直接识别并在裸机上启动。示例配置文件请参考 `boot/grub.cfg`
+
 # Roadmap
 
 - [ ] WASM runner
@@ -120,11 +126,10 @@ vscode用户通过安装`Native Debug` 扩展来支持GDB。
 - [ ] Cloud server support (virtio)
 - [ ] Raspberry Pi support (arm64 aka aarch64)
 
-# 关于贡献
+# Bug
 
-eggos在活跃开发中，你将会遇到很多bug，包括不限于panic或者死机。如果你想贡献eggos，欢迎提交PR，谢谢！
-
+程序仍然有很多bug，经常会失去响应或panic。如果你愿意贡献，请提交PR，谢谢！
 
 # 特别感谢
 
-我的小闺女的出生给小家庭带来了很多欢乐，这个工程就是用她的小名`蛋蛋`命名的。另外我的妻子和丈母娘也给了我很大的支持来更新这个项目，特别感谢她们的默默付出. :heart: :heart: :heart:
+我的小女儿的出生给家庭带来了很多欢乐。这个项目以她的小名“蛋蛋”命名。我的妻子和母亲也给了我很多支持，让我在业余时间从事这个项目。:heart: :heart: :heart:
