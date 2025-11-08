@@ -21,6 +21,7 @@ func envput(pbuf *[]byte, v uintptr) uintptr {
 }
 
 // envptr used to alloc an *uintptr
+//
 //go:nosplit
 func envptr(pbuf *[]byte) *uintptr {
 	return (*uintptr)(unsafe.Pointer(envput(pbuf, 0)))
@@ -38,16 +39,20 @@ func envdup(pbuf *[]byte, s string) uintptr {
 func prepareArgs(sp uintptr) {
 	buf := sys.UnsafeBuffer(sp, 256)
 
-	var argc uintptr = 1
-	// put argc slot
-	envput(&buf, argc)
+	// reserve space for argc, will be filled later
+	argcPtr := envptr(&buf)
+
+	// put arg0
 	arg0 := envptr(&buf)
+
+	// put kernel command line arguments
+	cmdlineArgCount := putKernelArgs(&buf)
+
 	// end of args
 	envput(&buf, 0)
 
 	envTerm := envptr(&buf)
 	envGoDebug := envptr(&buf)
-	putKernelArgs(&buf)
 	// end of env
 	envput(&buf, 0)
 
@@ -57,6 +62,8 @@ func prepareArgs(sp uintptr) {
 	envput(&buf, linux.AT_NULL)
 	envput(&buf, 0)
 
+	// fill in argc (1 for arg0 + cmdline args)
+	*argcPtr = 1 + cmdlineArgCount
 	*arg0 = envdup(&buf, "eggos\x00")
 	*envTerm = envdup(&buf, "TERM=xterm\x00")
 	*envGoDebug = envdup(&buf, "GODEBUG=asyncpreemptoff=1\x00")

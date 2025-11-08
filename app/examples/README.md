@@ -48,3 +48,14 @@ This example shows how to add or modify syscall
 $ cd syscall
 $ egg run
 ```
+
+# command line arguments
+
+This example demonstrates how to use command line arguments with os.Args
+
+``` sh
+$ cd cmdline
+$ egg run -a "debug verbose level=3 mode=test"
+```
+
+The kernel will receive and display the command line arguments passed via the `-a` flag.

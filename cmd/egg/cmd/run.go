@@ -5,7 +5,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+	http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -35,7 +35,8 @@ const (
 )
 
 var (
-	ports []string
+	ports      []string
+	appendArgs string
 )
 
 // runCmd represents the run command
@@ -100,6 +101,12 @@ func runKernel(args []string) error {
 	runArgs = append(runArgs, "-netdev", "user,id=eth0"+portMapingArgs())
 	runArgs = append(runArgs, "-device", "e1000,netdev=eth0")
 	runArgs = append(runArgs, "-device", "isa-debug-exit")
+
+	// Add kernel command line arguments if specified
+	if appendArgs != "" {
+		runArgs = append(runArgs, "-append", appendArgs)
+	}
+
 	runArgs = append(runArgs, qemuArgs...)
 
 	cmd := exec.Command(qemu64, runArgs...)
@@ -158,4 +165,5 @@ func portMapingArgs() string {
 func init() {
 	rootCmd.AddCommand(runCmd)
 	runCmd.Flags().StringSliceVarP(&ports, "port", "p", nil, "port mapping from host to kernel, format $host_port:$kernel_port")
+	runCmd.Flags().StringVarP(&appendArgs, "append", "a", "", "kernel command line arguments (passed to os.Args)")
 }
