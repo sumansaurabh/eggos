@@ -12,3 +12,5 @@ require (
 	golang.org/x/text v0.3.7 // indirect
 	gvisor.dev/gvisor v0.0.0-20210716193733-566c23a60eea
 )
+
+replace gvisor.dev/gvisor => github.com/google/gvisor v0.0.0-20210716193733-566c23a60eea
