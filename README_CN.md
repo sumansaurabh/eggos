@@ -30,6 +30,12 @@ Go的runtime提供了一些基本的操作系统抽象，goroutine对应进程�
 ![nes](https://i.imgur.com/WugXcTk.gif)
 ![gui](https://i.imgur.com/jILuMMk.png)
 
+# 应用截图
+
+![js](https://i.imgur.com/Canhd8D.gif)
+![nes](https://i.imgur.com/WugXcTk.gif)
+![gui](https://i.imgur.com/jILuMMk.png)
+
 
 
 # 功能列表
@@ -40,8 +46,9 @@ Go的runtime提供了一些基本的操作系统抽象，goroutine对应进程�
 - Go风格的VFS抽象，使用[afero](https://github.com/spf13/afero)
 - NES模拟器，使用[nes](https://github.com/fogleman/nes)
 - Javascript解释器，使用[otto](https://github.com/robertkrimen/otto)
-- GUI支持，使用[nucular](https://github.com/aarzilli/nucular)
+- VBE based frame buffer.
 - 一些简单的应用，如(httpd, sshd)
+- GUI支持，使用[nucular](https://github.com/aarzilli/nucular)
 
 
 # 依赖
@@ -122,7 +129,7 @@ vscode用户通过安装`Native Debug` 扩展来支持GDB。
 
 # 关于贡献
 
-eggos在活跃开发中，你将会遇到很多bug，包括不限于panic或者死机。如果你想贡献eggos，欢迎提交PR，谢谢！
+程序仍然有很多bug，经常失去响应或panic。如果你想贡献eggos，欢迎提交PR，谢谢！
 
 
 # 特别感谢
