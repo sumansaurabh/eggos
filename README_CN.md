@@ -1,8 +1,10 @@
 <h1 align="center">
     <img src="./assets/files/eggos.png" />
-</h1
+</h1>
 
 ![CI](https://github.com/icexin/eggos/workflows/CI/badge.svg)
+
+[English](README.md) | [हिंदी](README_HI.md) | [Español](README_ES.md)
 
 使用Go语言编写的运行在x86裸机上的unikernel
 
