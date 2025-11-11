@@ -51,6 +51,8 @@ Go的runtime提供了一些基本的操作系统抽象，goroutine对应进程�
 - qemu
 - mage
 
+> **引导加载程序开发注意事项:** 如果您计划修改 multiboot 引导加载程序文件 (`multiboot_header.S`, `multiboot.c`, `boot64.S`, `boot64main.c`)，您需要一个同时支持 32 位 (`-m32`) 和 64 位 (`-m64`) 编译模式的 GCC 工具链。详细说明请参阅 FAQ 中的[交叉编译器设置指南](FAQ.md#how-do-i-set-up-the-cross-compiler-for-building-multibootelf)。普通用户只想运行 eggos 则不需要这些。
+
 ## MacOS
 
 ``` bash
@@ -59,11 +61,18 @@ $ brew install x86_64-elf-binutils x86_64-elf-gcc x86_64-elf-gdb
 $ brew install qemu
 ```
 
+`x86_64-elf-gcc` 工具链支持引导加载程序编译所需的 32 位和 64 位模式。
+
 ## Ubuntu
 
 ``` bash
 $ go get github.com/magefile/mage
 $ sudo apt-get install build-essential qemu
+```
+
+对于引导加载程序开发，还需要安装 multilib 支持：
+``` bash
+$ sudo apt-get install gcc-multilib g++-multilib
 ```
 
 # 快速开始
@@ -109,6 +118,14 @@ vscode用户通过安装`Native Debug` 扩展来支持GDB。
 # 文档
 
 [docs/README.md](docs/README.md)
+
+# 从源代码构建
+
+有关详细的构建说明、交叉编译器设置和引导加载程序开发，请参阅 [BUILDING.md](BUILDING.md)
+
+# 常见问题
+
+常见问题和故障排除，请参阅 [FAQ.md](FAQ.md)
 
 # Roadmap
 

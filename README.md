@@ -53,6 +53,8 @@ In general, writing kernel in Go is a very interesting experience. On the one ha
 - qemu
 - mage
 
+> **Note for Bootloader Development:** If you plan to modify the multiboot bootloader files (`multiboot_header.S`, `multiboot.c`, `boot64.S`, `boot64main.c`), you'll need a GCC toolchain that supports both 32-bit (`-m32`) and 64-bit (`-m64`) compilation modes. See the [Cross-Compiler Setup Guide](FAQ.md#how-do-i-set-up-the-cross-compiler-for-building-multibootelf) in the FAQ for detailed instructions. Regular users who just want to run eggos don't need this.
+
 ## MacOS
 
 ``` bash
@@ -61,11 +63,18 @@ $ brew install x86_64-elf-binutils x86_64-elf-gcc x86_64-elf-gdb
 $ brew install qemu
 ```
 
+The `x86_64-elf-gcc` toolchain supports both 32-bit and 64-bit modes required for bootloader compilation.
+
 ## Ubuntu
 
 ``` bash
 $ go get github.com/magefile/mage
 $ sudo apt-get install build-essential qemu
+```
+
+For bootloader development, also install multilib support:
+``` bash
+$ sudo apt-get install gcc-multilib g++-multilib
 ```
 
 # Quickstart
@@ -115,6 +124,14 @@ The multiboot.elf generated after executing the make command is a kernel image c
 # Documentation
 
 [docs/README.md](docs/README.md)
+
+# Building from Source
+
+For detailed build instructions, cross-compiler setup, and bootloader development, see [BUILDING.md](BUILDING.md)
+
+# FAQ
+
+For common questions and troubleshooting, see [FAQ.md](FAQ.md)
 
 # Roadmap
 
