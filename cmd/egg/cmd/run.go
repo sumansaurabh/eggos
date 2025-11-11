@@ -35,7 +35,8 @@ const (
 )
 
 var (
-	ports []string
+	ports      []string
+	appendArgs string
 )
 
 // runCmd represents the run command
@@ -87,6 +88,10 @@ func runKernel(args []string) error {
 		mustLoaderFile(loaderFile)
 		runArgs = append(runArgs, "-kernel", loaderFile)
 		runArgs = append(runArgs, "-initrd", kernelFile)
+		// Add kernel command line arguments if provided
+		if appendArgs != "" {
+			runArgs = append(runArgs, "-append", appendArgs)
+		}
 	case ".iso":
 		runArgs = append(runArgs, "-cdrom", kernelFile)
 	}
@@ -158,4 +163,5 @@ func portMapingArgs() string {
 func init() {
 	rootCmd.AddCommand(runCmd)
 	runCmd.Flags().StringSliceVarP(&ports, "port", "p", nil, "port mapping from host to kernel, format $host_port:$kernel_port")
+	runCmd.Flags().StringVarP(&appendArgs, "append", "a", "", "kernel command line arguments (passed to os.Args)")
 }
